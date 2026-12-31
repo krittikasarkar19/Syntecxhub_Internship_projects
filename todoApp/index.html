@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Todo App</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+</head>
+
+<body>
+<main class="app">
+    <!-- Header -->
+    <header class="header">
+        <div>
+            <h1>
+                <i class="fas fa-check-circle"></i>
+                My Tasks
+            </h1>
+            <p id="date"></p>
+        </div>
+        <button id="theme-toggle" class="theme-btn"
+                aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </header>
+
+
+    <!-- Progress Section -->
+    <section class="progress-section">
+        <div class="progress-info">
+            <span>Task Progress</span>
+            <span id="progress-text">0%</span>
+        </div>
+        <div class="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+    </section>
+
+
+    <!-- Task Input -->
+    <section class="todo-input">
+        <input
+                type="text"
+                id="task-input"
+                placeholder="What do you need to do?"
+                maxlength="100"
+                autocomplete="off"
+        >
+        <select id="priority-input" aria-label="Task priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+        </select>
+        <input
+                type="date"
+                id="due-date"
+                aria-label="Task due date"
+        >
+        <button id="add-task" aria-label="Add task">
+            <i class="fas fa-plus"></i>
+        </button>
+    </section>
+
+
+    <!-- Search -->
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input
+                type="search"
+                id="search-input"
+                placeholder="Search your tasks..."
+        >
+    </div>
+
+
+    <!-- Filters -->
+    <nav class="filters" aria-label="Task filters">
+        <button class="filter active" data-filter="all">
+            All
+        </button>
+        <button class="filter" data-filter="active">
+            Active
+        </button>
+        <button class="filter" data-filter="completed">
+            Completed
+        </button>
+    </nav>
+
+
+    <!-- Todo List -->
+    <section class="todos-container">
+        <ul id="todos-list"></ul>
+        <div class="empty-state" id="empty-state">
+            <i class="fas fa-clipboard-list"></i>
+            <h3>No tasks found</h3>
+            <p>Add a new task to get started!</p>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p id="items-left">0 items left</p>
+        <button id="clear-completed">
+            Clear completed
+        </button>
+    </footer>
+</main>
+
+
+<!-- Edit Task Modal -->
+<div class="modal" id="edit-modal" aria-hidden="true">
+    <div class="modal-content">
+        <button id="close-modal" class="close-modal"
+                aria-label="Close">
+            &times;
+        </button>
+        <h2>Edit Task</h2>
+        <input
+                type="text"
+                id="edit-input"
+                maxlength="100"
+        >
+        <select id="edit-priority">
+            <option value="low">Low Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="high">High Priority</option>
+        </select>
+        <input type="date" id="edit-date">
+        <button id="save-edit" class="save-btn">
+            Save Changes
+        </button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
