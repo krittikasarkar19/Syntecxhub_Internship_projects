@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Popup Window</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<main class="container">
+  <h1>Welcome!</h1>
+  <p>Click the button below to open popup</p>
+  <button id="open-modal" class="open-btn">
+    Open Modal
+  </button>
+</main>
+
+<!--Modal Overlay-->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button id="close-modal" class="close-btn" aria-label="close modal">&times;</button>
+    <h2>Contact Us</h2>
+
+    <p class="modal-description">
+      Fill in your details below.
+    </p>
+    <form id="contact-form">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+      <label for="email">Your Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+      <button type="submit" class="submit-btn">
+        Submit
+      </button>
+    </form>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

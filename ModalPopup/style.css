@@ -1,0 +1,149 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: Arial, sans-serif;
+    background: lightblue;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding:20px;
+}
+.container{
+    text-align:center;
+}
+.container h1{
+    font-size:35px;
+    color:#222;
+    margin-bottom:12px;
+}
+.container p{
+    color:#777;
+    margin-bottom:25px;
+}
+
+.open-btn{
+    background: saddlebrown;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.open-btn:hover {
+    background: black;
+    transform: translateY(-2px);
+}
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.65);
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    padding:20px;
+    z-index:100;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events:none;
+    transition:opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay.active{
+    opacity: 1;
+    visibility: visible;
+    pointer-events:auto;
+}
+.modal{
+    position:relative;
+    background:white;
+    width:100%;
+    max-width:420px;
+    padding:35px;
+    border-radius:12px;
+    transform:translateY(-30px) scale(0.95);
+    opacity: 0;
+    transition:transform 0.3s ease, opacity 0.3s ease;
+}
+.modal-overlay.active .modal{
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+.close-btn{
+    position: absolute;
+    top:12px;
+    right:17px;
+    border:none;
+    background:none;
+    font-size:28px;
+    color:#777;
+    cursor:pointer;
+}
+.close-btn:hover{
+    color:#e03131;
+}
+.modal h2{
+    color:#222;
+    font-size:25px;
+    margin-bottom:8px;
+}
+.modal-description{
+    color:#888;
+    font-size:14px;
+    margin-bottom:25px;
+}
+#contact-form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+#contact-form label{
+    color:#333;
+    font-size:14px;
+    font-weight:600;
+}
+#contact-form input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    font-size:14px;
+    outline:none;
+}
+#contact-form input:focus{
+    border-color:#6558e8;
+}
+.submit-btn{
+    margin-top:12px;
+    padding:13px;
+    border:none;
+    border-radius:6px;
+    background:saddlebrown;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+}
+.submit-btn:hover{
+    background:black;
+}
+
+
+
+@media(max-width:500px){
+    .modal{
+        padding:28px 20px;
+}
+    .container h1{
+        font-size:27px;
+    }
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        transition-duration:0.01ms !important;
+    }
+}
